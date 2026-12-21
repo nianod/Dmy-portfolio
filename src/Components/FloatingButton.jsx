@@ -254,6 +254,7 @@ export default function FloatingButton() {
   setInput("");
   setLoading(true);
 
+  let assistantMessageStarted = false;
   try {
     const apiUrl = import.meta.env.VITE_API;
 
@@ -267,28 +268,65 @@ export default function FloatingButton() {
       body: JSON.stringify({
         message: trimmed,
         conversation_id: conversationId,
+        history: messages
+          .slice(1)
+          .filter((message) => message.role === "user" || message.role === "assistant")
+          .map((message) => ({ role: message.role, content: message.text })),
       }),
     });
 
-    const data = await res.json();
+    if (!res.ok || !res.body) throw new Error("Chat request failed");
 
-    setMessages((prev) => [
-      ...prev,
-      {
-        role: "assistant",
-        text:
-          data.reply ??
-          "Sorry, I couldn't get a response.",
-      },
-    ]);
+    setMessages((prev) => [...prev, { role: "assistant", text: "" }]);
+    assistantMessageStarted = true;
+
+    const appendToAssistant = (text) => {
+      if (!text) return;
+      setMessages((prev) => {
+        const next = [...prev];
+        const last = next[next.length - 1];
+        if (last?.role === "assistant") {
+          next[next.length - 1] = { ...last, text: last.text + text };
+        }
+        return next;
+      });
+    };
+
+    // Older deployed APIs return JSON after generation; extract the reply
+    // and reveal it progressively instead of showing the JSON wrapper.
+    if (res.headers.get("content-type")?.includes("application/json")) {
+      const data = await res.json();
+      const reply = data.reply ?? "Sorry, I couldn't get a response.";
+      for (let i = 0; i < reply.length; i += 4) {
+        appendToAssistant(reply.slice(i, i + 4));
+        await new Promise((resolve) => setTimeout(resolve, 18));
+      }
+      return;
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+
+    while (true) {
+      const { value, done } = await reader.read();
+      if (done) break;
+
+      const chunk = decoder.decode(value, { stream: true });
+      appendToAssistant(chunk);
+    }
+
+    const remaining = decoder.decode();
+    appendToAssistant(remaining);
   } catch {
-    setMessages((prev) => [
-      ...prev,
-      {
-        role: "assistant",
-        text: "Hello, Am currently under maintenance.",
-      },
-    ]);
+    if (!assistantMessageStarted) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          text: "Hello, Am currently under maintenance.",
+        },
+      ]);
+    }
   } finally {
     setLoading(false);
   }
