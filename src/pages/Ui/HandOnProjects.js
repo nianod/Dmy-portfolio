@@ -1,15 +1,15 @@
 let handOnProjects = [
    {
-    label: "Arnold Sellers",
-    source: "https://github.com/nianod/MERN-E-COMMERCE",
-    live: "https://github.com/nianod/MERN-E-COMMERCE",
-    photo: "download.jpeg",
-    name: "E-commerce site",
-    mode: "public",
-    description: "A full-stack E-Commerce web applicatin which Includes JWT authentication, user roles, admin dashboard, product management, and order tracking.",
+    label: "Intera",
+    source: "https://github.com/Intera",
+    live: "https://intera.co.ke",
+    photo: "intera.jpg",
+    name: "Intera",
+    mode: "private",
+    description: "Intera is an intelligent AI-powered recruitment and interview platform designed to revolutionize how organizations identify, screen, and evaluate talent. It enables recruiters to create customized interviews, generate AI-driven questions, and share unique interview links with candidates. Candidates then participate in interactive, voice-powered interviews with an AI interviewer, eliminating the need for manual first-round screening. By combining artificial intelligence, automated assessments, and structured candidate evaluation, Intera helps organizations streamline recruitment, reduce screening workloads, save time, and make more informed hiring decisions.",
     stack: {
-      fronted: "React(TSX), Tailwind, Axios",
-      backend: "NodeJS, ExpressJS, MongoDB, JWT, JOI"
+      fronted: "Next.js, Tailwind CSS, TanStack Query, Axios, Cheerio, Typescript, Framer Motion",
+      backend: "Python FastAPI, SQLAlchemy,  Golang, PostgreSQL, WebSockets"
     }
   },
    
