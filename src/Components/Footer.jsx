@@ -36,11 +36,12 @@ const SOCIAL_LINKS = [
 
 const FOOTER_INFO = {
   name: "Arnold",
-  year: 2026,
   rights: "All rights reserved"
 };
 
 const Footer = () => {
+  const currentYear = new Date().getFullYear();
+
   return (
     <footer className="relative z-40 mt-auto">
       <div className="bg-gradient-to-t from-gray-900 via-gray-900 to-gray-900 border-t border-gray-700/50">
@@ -76,7 +77,7 @@ const Footer = () => {
                 </div>
                 
                 <div className="text-gray-400 text-sm">
-                  <span>&copy; {FOOTER_INFO.year} </span>
+                  <span>&copy; {currentYear} </span>
                   <span className="text-white font-semibold">{FOOTER_INFO.name}</span>
                   <span> - {FOOTER_INFO.rights}</span>
                 </div>
