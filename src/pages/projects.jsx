@@ -71,15 +71,15 @@ const Projects = () => {
 
          <div className="flex gap-2">
           <a
-            href={project.mode === "private" ? undefined : project.live}
+            href={project.live || undefined}
             target="_blank"
             rel="noopener noreferrer"
             className={`flex-1 text-center py-2 px-3 rounded-lg font-semibold transition-all duration-300 ${
-              project.mode === "private"
+              !project.live
                 ? "bg-gray-700/50 text-gray-400 cursor-not-allowed"
                 : "bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-blue-500/25"
             }`}
-            onClick={(e) => project.mode === "private" && e.preventDefault()}
+            onClick={(e) => !project.live && e.preventDefault()}
           >
             Live Demo
           </a>
